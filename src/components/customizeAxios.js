@@ -3,7 +3,7 @@ import { toast } from "react-toastify";
 
 const instance = axios.create({
   baseURL: import.meta.env.VITE_BACKEND_URL,
-  withCredentials: true,
+  withCredentials: false,
 });
 
 // Cài đặt header mặc định
@@ -17,7 +17,7 @@ instance.interceptors.request.use(
       config.headers["Authorization"] = `Bearer ${token}`;
     }
 
-    console.log("Body:", config.data); 
+    console.log("Body:", config.data);
     return config;
   },
   (error) => Promise.reject(error)
@@ -74,7 +74,7 @@ instance.interceptors.response.use(
 
         if (path === "/" || path === "/login" || path === "/register" || path === "/forgot-password" || path === "/login-qr") {
           console.warn("401 on auth page, skip refresh");
-          return Promise.reject(error); 
+          return Promise.reject(error);
         }
 
         if (!originalRequest._retry) {
