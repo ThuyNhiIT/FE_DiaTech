@@ -3,7 +3,7 @@ import { toast } from "react-toastify";
 
 const instance = axios.create({
   baseURL: import.meta.env.VITE_BACKEND_URL,
-  withCredentials: false,
+  withCredentials: true,
 });
 
 // Cài đặt header mặc định
